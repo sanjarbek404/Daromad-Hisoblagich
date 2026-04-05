@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaxsiy Byudjet Kuzatuvchisi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-wallet"></i> Shaxsiy Byudjet Kuzatuvchisi</h1>
+            <div class="theme-toggle">
+                <input type="checkbox" id="theme-switch" />
+                <label for="theme-switch" class="theme-switch">
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-moon"></i>
+                </label>
+            </div>
+        </header>
+
+        <!-- Dashboard Summary -->
+        <section class="dashboard">
+            <div class="summary-card income-card">
+                <h3>Jami Daromad</h3>
+                <p id="total-income">0,00 so'm</p>
+                <i class="fas fa-arrow-down"></i>
+            </div>
+            <div class="summary-card expense-card">
+                <h3>Jami Chiqim</h3>
+                <p id="total-expenses">0,00 so'm</p>
+                <i class="fas fa-arrow-up"></i>
+            </div>
+            <div class="summary-card balance-card">
+                <h3>Joriy Balans</h3>
+                <p id="current-balance">0,00 so'm</p>
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+        </section>
+
+        <!-- Add Transaction Form -->
+        <section class="transaction-form-section">
+            <button id="add-transaction-btn" class="floating-btn">
+                <i class="fas fa-plus"></i> 
+            </button>
+            
+            <div id="transaction-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2 id="modal-title">Yangi Tranzaksiya Qo'shish</h2>
+                    <form id="transaction-form">
+                        <div class="form-group">
+                            <label for="description">Tavsif</label>
+                            <input type="text" id="description" placeholder="Tavsif kiriting" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="amount">Miqdor (so'm)</label>
+                                <input type="number" id="amount" placeholder="Miqdor kiriting" min="0.01" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="type">Turi</label>
+                                <select id="type" required>
+                                    <option value="income">Daromad</option>
+                                    <option value="expense">Chiqim</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Kategoriya</label>
+                            <select id="category" required>
+                                <option value="">Kategoriya tanlang</option>
+                                <optgroup label="Daromad">
+                                    <option value="salary">Maosh</option>
+                                    <option value="freelance">Frilans</option>
+                                    <option value="investment">Investitsiya</option>
+                                    <option value="other_income">Boshqa</option>
+                                </optgroup>
+                                <optgroup label="Chiqimlar">
+                                    <option value="food">Oziq-ovqat</option>
+                                    <option value="transport">Transport</option>
+                                    <option value="shopping">Xaridlar</option>
+                                    <option value="entertainment">Ko'ngil ochish</option>
+                                    <option value="housing">Uy</option>
+                                    <option value="utilities">Kommunal</option>
+                                    <option value="healthcare">Salomatlik</option>
+                                    <option value="education">Ta'lim</option>
+                                    <option value="other_expense">Boshqa</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Sana</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <button type="submit" class="submit-btn">Tranzaksiyani Saqlash</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filters and Controls -->
+        <section class="controls">
+            <div class="filter-controls">
+                <select id="filter-category">
+                    <option value="">Barcha Kategoriyalar</option>
+                </select>
+                <select id="sort-transactions">
+                    <option value="date-desc">Eng Yangilari Birinchi</option>
+                    <option value="date-asc">Eng Eskilari Birinchi</option>
+                    <option value="amount-desc">Eng Kattasi</option>
+                    <option value="amount-asc">Eng Kichigi</option>
+                </select>
+                <button id="export-data" class="btn-secondary">
+                    <i class="fas fa-file-export"></i> Eksport
+                </button>
+                <button id="import-data" class="btn-secondary">
+                    <i class="fas fa-file-import"></i> Import
+                </button>
+                <input type="file" id="import-file" accept=".json,.csv" style="display: none;">
+            </div>
+        </section>
+
+        <!-- Transactions List -->
+        <section class="transactions-section">
+            <h2>Tranzaksiya Tarixi</h2>
+            <div id="transactions-list">
+                <!-- Transactions will be populated here -->
+                <div class="no-transactions">
+                    <p>Hali tranzaksiyalar yo'q. Birinchi tranzaksiyangizni qo'shing!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <h2>Chiqimlarni Tahlil Qilish</h2>
+            <div class="chart-container">
+                <canvas id="expense-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- Monthly Summary -->
+        <section class="monthly-summary">
+            <h2>Oylik Hisobot</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <h3>Eng Ko'p Chiqim Qilingan Kategoriya</h3>
+                    <p id="top-category">-</p>
+                </div>
+                <div class="summary-item">
+                    <h3>Tejab Qolish Darajasi</h3>
+                    <p id="savings-rate">0%</p>
+                </div>
+                <div class="summary-item">
+                    <h3>Shu Oygi Tranzaksiyalar</h3>
+                    <p id="monthly-transactions">0</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notification-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
